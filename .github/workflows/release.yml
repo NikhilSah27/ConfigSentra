@@ -1,0 +1,33 @@
+name: Publish SmartConfig release candidate
+on:
+  push:
+    tags: ['v0.7.0-rc.1']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build and verify Debian packages
+        run: |
+          go test ./...
+          for arch in amd64 arm64; do
+            make deb GOARCH="$arch" VERSION=0.7.0~rc1
+            pkg="dist/smartconfig_0.7.0~rc1_${arch}.deb"
+            test "$(dpkg-deb -f "$pkg" Architecture)" = "$arch"
+            dpkg-deb -x "$pkg" "$RUNNER_TEMP/$arch"
+            cmp bin/sc "$RUNNER_TEMP/$arch/usr/sbin/sc"
+          done
+      - name: Publish release candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease \
+            --title 'SmartConfig 0.7.0 RC 1' \
+            --notes 'Ubuntu 24.04 packages for amd64 and arm64. Use dpkg --print-architecture to choose the matching download. Includes restore reports and recent configuration change investigation.' dist/*.deb

@@ -3419,3 +3419,12 @@ Secure Boot and board-specific bootloaders were outside this run.
 ```sh
 python3 "$HOME/smartconfig-work/signoff/arm64-fa375da/check-serial.py"
 ```
+
+## 2026-12-04 package cleanup and release candidate
+
+Checked Version and Architecture with dpkg-deb -f, extracted both fa375da
+packages with dpkg-deb -R, and ran md5sum --quiet -c DEBIAN/md5sums in
+each extraction. Both passed. Removed the superseded b0eacdf pair from
+dist. The retained packages predate the imported Git history. Build release
+assets from the tagged checkout so their recorded revision matches GitHub.
+Use a prerelease while M6 evaluation remains open.

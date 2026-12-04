@@ -5,6 +5,8 @@ after every step. For the full history, decisions and recovery guide see
 [PROJECT_LOG.md](PROJECT_LOG.md).
 
 ## Now
+ 
+The release candidate v0.7.0-rc.1 packages the current tree for amd64 and arm64. GitHub Actions builds both assets on the tag push.
 
 The current tree builds Ubuntu 24.04 packages for arm64 and amd64. On
 Ubuntu 24.04.5 arm64 the packaged CLI restored a snapshot and showed it in
