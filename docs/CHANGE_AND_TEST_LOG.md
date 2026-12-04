@@ -3428,3 +3428,9 @@ each extraction. Both passed. Removed the superseded b0eacdf pair from
 dist. The retained packages predate the imported Git history. Build release
 assets from the tagged checkout so their recorded revision matches GitHub.
 Use a prerelease while M6 evaluation remains open.
+
+GitHub Actions run 47252080805 passed go test ./..., make deb for each
+GOARCH, package Architecture checks, and cmp against each built binary.
+Downloaded both published assets. dpkg-deb -f confirmed version 0.7.0~rc1
+and the expected architecture. sha256sum -c passed for both GitHub digests.
+Removed the now-superseded fa375da pair. No fresh guest boot drill was run.
