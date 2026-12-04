@@ -3434,3 +3434,14 @@ GOARCH, package Architecture checks, and cmp against each built binary.
 Downloaded both published assets. dpkg-deb -f confirmed version 0.7.0~rc1
 and the expected architecture. sha256sum -c passed for both GitHub digests.
 Removed the now-superseded fa375da pair. No fresh guest boot drill was run.
+
+## 2026-12-04 release download timeout
+
+Both original asset URLs redirected to release-assets.githubusercontent.com.
+curl -fsSL --max-time 25 completed each GET in 13 seconds on this network.
+The browser timeout was not reproduced. Added commit-pinned raw GitHub
+downloads on downloads/v0.7.0-rc.1 and updated the existing release notes.
+For each architecture, curl -fsS --max-time 60 fetched the full new URL
+and cmp against the local release asset passed. Downloads took 0.95 s
+(amd64) and 1.09 s (arm64). The workflow also checked each SHA-256
+against the release API. Verified the updated notes via the public API.

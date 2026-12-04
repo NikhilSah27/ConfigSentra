@@ -7,6 +7,7 @@ after every step. For the full history, decisions and recovery guide see
 ## Now
  
 Published v0.7.0-rc.1 for amd64 and arm64. The verified release downloads are the only packages in dist.
+The release notes include verified direct downloads for both architectures.
 
 The current tree builds Ubuntu 24.04 packages for arm64 and amd64. On
 Ubuntu 24.04.5 arm64 the packaged CLI restored a snapshot and showed it in
