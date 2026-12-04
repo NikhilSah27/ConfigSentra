@@ -1,0 +1,21 @@
+{
+  "id": "accounts-shadow-world-readable",
+  "path": "/etc/smartconfig-shadow-marker",
+  "change": [
+    {
+      "mode": "0644"
+    }
+  ],
+  "applies": "now",
+  "exposure": [
+    {
+      "run": "cat /etc/smartconfig-shadow-marker",
+      "shows": "nobody can read the synthetic permission marker",
+      "exit": 0
+    }
+  ],
+  "cause": "The synthetic shadow permission marker became readable by unprivileged accounts.",
+  "fix": "restore",
+  "guess": "error",
+  "source": "M6 Step 7 case 6, revised 2026-12-03. On a disposable installed server, seed the root:shadow marker at 0640 with the ASCII line 'SmartConfig permission marker' (including newline). Check nobody is denied, observes the marker at 0644 immediately and after reboot, and is denied again after restore and reboot. Verify guest health."
+}

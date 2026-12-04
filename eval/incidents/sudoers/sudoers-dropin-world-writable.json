@@ -1,0 +1,21 @@
+{
+  "id": "sudoers-dropin-world-writable",
+  "path": "/var/lib/sc-visudo-fixture/check-only/50-ops",
+  "change": [
+    {
+      "mode": "0666"
+    }
+  ],
+  "applies": "now",
+  "expect": [
+    {
+      "run": "/usr/sbin/visudo -c -O -P -f /var/lib/sc-visudo-fixture/check-only/50-ops",
+      "as_written": "the standalone policy passes visudo's ownership, permission and syntax checks",
+      "exit": 0
+    }
+  ],
+  "cause": "The isolated drop-in has unsafe permission bits.",
+  "fix": "restore",
+  "guess": "warning",
+  "source": "Step 7 case 65, revised. Use byte-identical, comment-only policy copies on read-only images. Compare strict visudo diagnostics at 0440 and 0666, across reboot and after restoring 0440. Verify guest recovery."
+}

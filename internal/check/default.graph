@@ -1,0 +1,39 @@
+# SmartConfig file graph (M3), built into sc.
+# Lines:
+#   check NAME GLOB...    these files are read by checker NAME
+#   apply NAME TEXT       when a saved change of NAME's files takes effect
+#   mode  GLOB OCTAL      mode of a file sc edit creates (default 0644)
+# check and mode: the FIRST matching line wins. Globs are the scope's.
+# A checker's lines are added with the step that builds it.
+check fstab /etc/fstab
+apply fstab at the next boot (now: systemctl daemon-reload, then mount -a)
+check sudoers /etc/sudoers /etc/sudoers.d/*
+mode /etc/sudoers.d/* 0440
+apply sudoers at the next sudo
+check sshd /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf
+apply sshd at the next start of ssh.service (systemctl restart ssh); a new Port or ListenAddress under ssh.socket: systemctl daemon-reload, then systemctl restart ssh.socket
+check unit /etc/systemd/system/*.{service,socket,timer,mount,path,target}
+apply unit after systemctl daemon-reload
+check unitdropin /etc/systemd/system/*.{service,socket,timer,mount,path,target}.d/*.conf
+apply unitdropin after systemctl daemon-reload
+check shsyntax /etc/default/grub /etc/default/grub.d/*.cfg
+apply shsyntax after update-grub, at the next boot
+check grubcfg /boot/grub/{grub.cfg,custom.cfg}
+apply grubcfg at the next boot
+check nsswitch /etc/nsswitch.conf
+apply nsswitch at once, for every new lookup
+check preload /etc/ld.so.preload
+apply preload at once, for every program started from now on
+check flag /etc/nologin /etc/ssh/sshd_not_to_be_run
+check hosts /etc/hosts
+apply hosts at once
+check netplan /etc/netplan/*.yaml
+apply netplan after netplan apply, or at the next boot
+check udev /etc/udev/rules.d/*.rules
+apply udev for device events from then on (devices already present: udevadm trigger, or the next boot)
+check passwd /etc/passwd
+apply passwd at once, for every new lookup
+check group /etc/group
+apply group at once, for every new lookup (a user's groups at their next login)
+check sysctl /etc/sysctl.conf /etc/sysctl.d/*.conf
+apply sysctl at the next boot (now: sysctl --system)

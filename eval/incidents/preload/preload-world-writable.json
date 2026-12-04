@@ -1,0 +1,24 @@
+{
+  "id": "preload-world-writable",
+  "path": "/var/lib/sc-permission-fixtures/empty-marker",
+  "change": [
+    {
+      "create": {
+        "content": "",
+        "mode": "0666"
+      }
+    }
+  ],
+  "applies": "now",
+  "exposure": [
+    {
+      "run": "test -w /var/lib/sc-permission-fixtures/empty-marker",
+      "shows": "the unprivileged account has write permission on the isolated empty marker",
+      "exit": 0
+    }
+  ],
+  "cause": "The empty synthetic marker has write permission for all users.",
+  "fix": "restore",
+  "guess": "error",
+  "source": "Revised Step 7 case 53. Use a dedicated root-owned fixture directory on a disposable installed server. Check writability as nobody with the marker absent, after creation and after reboot. Remove it, repeat the check and verify healthy recovery."
+}
